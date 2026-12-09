@@ -1,0 +1,294 @@
+---
+title: "Nonhuman Primate Import and Use in Research"
+author: "Audrey McDowell and Shawn Hudson"
+date: today
+format:
+  dashboard:
+    embed-resources: true
+theme: sandstone
+---
+
+
+
+# Page 1: Topic Introduction, Data Context, and Group Info
+
+
+## Row {height=830}
+::: {.card title="African green monkeys" width="40%"}
+![](af_green.jpg)
+
+<span style="font-size: 12px;">https://https://news.cgtn.com/news/2020-02-08/How-are-African-green-monkeys-linked-to-Marburg--NURlVxOyqc</span>
+
+
+:::
+
+
+
+::: {.card title="Providing topical overview" width="60%"}
+3 research questions:
+
+* **How does the number of nonhuman primates imported compare to the number of nonhuman primates used in research in 2022?**
+* **How does the import of African green monkeys compare to the use of the African green monkeys in research in 2022?**
+* **Which countries were the most nonhuman primates imported from in 2022?**
+
+The aim of the project is to research the importation of primates into the United States contrasted with how they are used for research purposes. We found two datasets, one containing data on the number of primates imported into the United States in 2022, and another containing data on how certain primate species were used for research purposes in 2022.
+
+African green monkeys are one of the most common nonhuman primates used in research in the United States. They are often used for biomedical research purposes. They are easier to handle, don’t carry Herpes B, and have strong availability. They are generally used in immunology, to model cognitive decline and Alzheimer's, model obesity and cardiovascular illnesses, in gene therapy, and in preclinical safety testing in addition to other applications. We chose to focus on the African green monkey for our project because of its prevalence in the nonhuman primate research field in the United States, as well as the fact that it appeared in both of our datasets. Here is the link to information on African green monkeys:
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4860176/. 
+
+The first dataset we are using to answer our questions is an Annual Report Summary of the use of all animals in research in 2022 in the United States. The report is presented by the United States Department of Agriculture (USDA), which is a credible source because it is a government website detailing animal research overseen by the government. This dataset has hundreds of animals, accompanied by data on how they were used, if pain was involved, and if pain was minimized. Here is the link to the dataset: https://www.aphis.usda.gov/sites/default/files/fy2022-research-animal-use-summary.pdf. The second dataset we are using to answer our questions is Table B-7 of the National Institute of Health’s (NIH) report summary of the number of primates imported by species, country and year. This dataset is also credible because it comes from a government agency. Here is the link to the dataset: https://www.ncbi.nlm.nih.gov/books/NBK592992/table/pz233-1/?report=objectonly. 
+
+Our question is important because it deals with the treatment of nonhuman primates in research, which is a widely debated topic due to ethical concerns surrounding the treatment of primates. This question is particularly relevant to animal rights activists, people conducting research involving nonhuman primates, government agencies overseeing the importation and use of primates, and people in general that care about animal welfare. Our datasets are quite limited in the number of primate-specific observations they contain, but we nonetheless hope our analysis allows for better understanding of the import and use of primates in the United States.
+:::
+
+## Row {height=370}
+::: {.card title="Data context"}
+Here is the link to our first data set: https://www.aphis.usda.gov/sites/default/files/fy2022-research-animal-use-summary.pdf. The organization that created the dataset is the United States Department of Agriculture (USDA). The USDA is an executive department in the U.S federal government. The information presented in the table is specific animal species that were imported to the U.S. for research purposes and whether they were held but not used, used with no pain, used with pain minimized, or used with pain not minimized. The USDA collects this data by requiring the facilities they provide animals to to fill out an Animal Report Form for each year under the Animal Welfare Act (AWA). The year this dataset was created was 2022. There were 253 total species, each with 4 corresponding columns: held not used, used no pain, used pain minimized, and used pain not minimized. The benefit of this sample is that it explains how the nonhuman primates were used in research in 2022 in the United States. A shortcoming of this sample is that it doesn’t explain where the animals were imported from. 
+
+Here is the link to our second dataset: https://www.ncbi.nlm.nih.gov/books/NBK592992/table/pz233-1/?report=objectonly. The organization that created this dataset is the National Institute of Health (NIH). The NIH is a federal and biomedical research agency operating under the U.S. Department of Health and Human Services. The data that was recorded was species of nonhuman primates, what countries they were imported from, and how many were imported. The NIH collects data on the importation of non-human primates through the Center for Disease Control and Prevention (CDC). This dataset contains information on the years 2019-2022. A benefit of this sample is that it describes where the primates come from and how many have been imported in a specific year. A shortcoming of this sample is that it doesn’t have any information on where and how the primates are being used after being imported. This is why our two datasets work together to tell us about the importation and use of nonhuman primates in research.
+:::
+
+## Row {height=340}
+::: {.card title="Group information" width="70%"}
+Our group is interested in investigating the import and use of nonhuman primates for research in the United States.
+
+Audrey McDowell (Department of Anthropology, University of Washington; audreym7@uw.edu), a second year at the University of Washington, is majoring in human evolutionary biology. She is interested in primatology, including ethical dilemmas regarding the use of nonhuman primates in biomedical research. She is pursuing a minor in data science with the goal of gaining skills to utilize data analysis in anthropology research. 
+
+Shawn Hudson (Department of Psychology, University of Washington; shawnh24@uw.edu), a first year at the University of Washington, is studying psychology. She is interested in business and industrial-organizational psychology. She is pursuing a minor in informatics with the goal of gaining knowledge about human interaction with data as well as gaining skills in data analysis. 
+:::
+::: {.card title="African green monkey" width="30%"}
+![](af_green3.jpg)
+
+<span style="font-size: 12px;">https://wildambience.com/wildlife-sounds/vervet-monkey/
+</span>
+
+:::
+
+
+# Page 2: Loading, cleaning, and joining dataframes
+
+## Row {height=650}
+::: {.card title="Loading and cleaning primate import data" width="37%"}
+```{r}
+#| echo: true
+library(tidyverse)
+library(ggplot2)
+library(plotly)
+
+primate_import_df <- read_csv("final 2 info(Sheet1) (1).csv")
+primate_import_2022_df <- primate_import_df %>% 
+  select(Species = 'Nonhuman Primate Species',
+         Countries = "Country",
+         Imports = 'FY2022')
+
+primate_import_2022_df <- primate_import_2022_df %>% 
+  add_row(
+    Species = "Total primates",
+    Countries = "All countries",
+    Imports = sum(primate_import_2022_df$Imports, na.rm = TRUE))
+```
+
+Upon loading the first dataset, we used select to filter out years other than 2022 since that is the year the data in our other dataset is from. We then used add_row to create a row  for the total primates imported that year in order to compare the sum of primates imported with the sum of primates used in research. 
+:::
+
+::: {.card title="Loading and cleaning primate use data" width="63%"}
+```{r}
+#| echo: true
+primate_use_2022_df <- read_csv("primate_use_research_2022.csv")
+primate_use_2022_df <- primate_use_2022_df %>% 
+  mutate(
+    Total = Held_Not_Used +
+      Used_No_Pain +
+      Used_Pain_Minimized +
+      Used_Pain_Not_Minimized)
+
+primate_use_2022_filtered <- primate_use_2022_df %>% 
+  filter(Species == "Non-Human Primates" |
+         Species == "African green monkey / Grivet")
+
+primate_use_2022_filtered <- primate_use_2022_filtered %>% 
+  mutate(
+    Species = if_else(
+      Species == "African green monkey / Grivet", "African Green Monkey",
+      if_else(
+        Species == "Non-Human Primates", "Total primates",
+        Species)))
+```
+
+After reading in the second dataset, we used mutate to create a column animals used in research for each species. We then used filter to create a dataset of just the species relevant to our project. Lastly, we used mutate and if_else to replace the species name with names matching our first dataset to simplify the joining process.
+:::
+
+## Row {height=250}
+::: {.card title="Joining the datasets"}
+```{r}
+#| echo: true
+primate_combined_df <- full_join(
+  primate_import_2022_df,
+  primate_use_2022_filtered,
+  by = "Species")
+```
+
+We joined our two datasets using full_join and joined them by their shared species.
+:::
+
+# Page 3: First Visualization
+
+## Row {height=105}
+::: {.card title="Question"}
+**How does the number of nonhuman primates imported compare to the number of nonhuman primates used in research in 2022?**
+:::
+
+## Row {height=615}
+::: {.card title="Code analysis" width="50%"}
+```{r}
+#| echo: true
+#| output: false
+
+visualization_1 <- ggplot(primate_combined_df %>% 
+    filter(Species == "Total primates") %>% 
+    pivot_longer(
+      cols = c(Imports, Total),
+      names_to = "Measure",
+      values_to = "Number"),
+    aes(x = Measure, y = Number)) +
+  geom_col() + 
+  labs(
+    title = "Primate Imports vs. Research Use in 2022",
+    y = "Number of Primates",
+    x = NULL) +
+  scale_x_discrete(
+    labels = c(
+      "Imports" = "Imported",
+      "Total" = "Used in Research")) +
+  theme_minimal()
+```
+
+To create this visualization, we filtered out the species Total primates to focus on it then used pivot_longer in order to format the data for the graph. In addition to the typical functions needed to create a bar graph, we used scale_x_discrete to improve the labels of each bar.
+:::
+
+::: {.card title="Visualization 1" width="50%"}
+```{r}
+ggplotly(visualization_1)
+```
+:::
+
+
+## Row {height=160}
+::: {.card title="Visualization explanation"}
+This visualization compares the total number of primates imported to the total number used in research in the United States in 2022 using a bar chart. It demonstrates that the number of nonhuman primates imported is much less than the number of primates used in research, with the interactivity of the chart allowing one to see the exact values (33584 imported versus 113585 used in research) by hovering over the bars. It allows us to answer our question regarding how the two figures compare by depicting that the amount of nonhuman primates used in research is more than triple the amount imported in 2022.
+:::
+
+
+# Page 4: Second Visualization
+
+## Row {height=100}
+::: {.card title="Question"}
+**How does the import of African green monkeys compare to the use of the African green monkeys in research in 2022?**
+:::
+
+## Row {height=700}
+::: {.card title= "Code analysis" width="40%"}
+```{r}
+#| echo: true
+#| output: false
+monkey_df <- data.frame(
+  Category = c("Imported", "Used in Research"),
+  Count = c(807, 2))
+
+visualization_2 <- ggplot(monkey_df,
+  aes(x = Category, y = Count, fill = Category)) +
+  geom_col() +
+  scale_y_sqrt() +
+  labs(
+    title = 
+    "African Green Monkeys: Imports vs. Research Use in 2022",
+    x = NULL,
+    y = "Number of Primates")
+```
+
+For our second visualization, we create a new dataframe with the needed data. We then used our typical functions to create a bar graph using geom_col.
+We used a new function, scale_y_sqrt(), to stretch the scale slightly to make the bar with only 2 numbers more visible against the bar with over 800. The scale_y_sqrt() function changes the y axis from a linear scale to a square root scale which stretches out the smaller numbers while leaving the larger numbers. We found this function through some research on websites about using R.
+:::
+
+::: {.card title = "Visualization 2" width="60%"}
+```{r}
+ggplotly(visualization_2)
+```
+:::
+
+
+## Row {height=175}
+::: {.card title="Visualization explanation"}
+This bar chart allows us to visually compare the number of African green monkeys that were imported into the United States in 2022 versus the amount that were used in research. This visualization shows that the amount used in research is very disproportionate to the amount that were imported. 2/807 is about 0.0025 or 0.25%, meaning that only 0.25% as many African green monkeys were used in research that year compared to how many were imported, which is interesting and poses new questions about what else they are used for. 
+:::
+
+
+# Page 5: Third Visualization
+
+
+## Row {height=100}
+::: {.card title="Question"}
+**Which countries were the most nonhuman primates imported from in 2022?**
+:::
+
+## Row {height=670}
+::: {.card title="Code analysis" width="45%"}
+```{r}
+#| echo: true
+#| output: false
+imports_by_country <- read_csv("primate_imports_by_country.csv")
+imports_by_country_df <- imports_by_country %>% 
+  group_by(country) %>% 
+  summarize(FY2022 = sum(FY2022))
+
+visualization_3 <- plot_ly(
+  data = imports_by_country_df,
+  type = "choropleth",
+  locations = ~country,
+  locationmode = "country names",
+  z = ~FY2022,
+  colorscale = "Blues", reversescale = TRUE,
+  colorbar = list(title = "Primates Imported",
+  y = 0.5, yanchor = "middle")) |> 
+  layout(title = list(
+    text = "Nonhuman Primate Imports by Country (2022)"))
+```
+
+We chose to use a novel tool, a choropleth map, to visually demonstrate what countries nonhuman primates are imported from. Seeing where export countries are located on the world map rather than just a list of the most common countries makes trends in the data much more intuitive. To create the visualization, we first read in a version of our import dataset that has the import amount for each country split up. We then used group_by and summarize to combine values from repeated countries. We used the plot_ly function to first create the interactive plot then set the type to choropleth.
+:::
+
+::: {.card title="Visualization 3" width="55%"}
+```{r}
+visualization_3
+```
+:::
+
+
+## Row {height=165}
+::: {.card title="Visualization explanation"}
+This visualization depicts which countries primates were imported from on a world map. Countries with the highest export amounts are shaded dark blue while countries with the least are light blue. This provides a clear visual for which countries contributed the most to nonhuman primate imports. The interactivity of the map provides exact figures. For example, by hovering over Cambodia you can see 19.618K nonhuman primates were imported from there. The map also demonstrates that there were not very many different countries which primates were imported from in the dataset.
+:::
+
+
+# Page 6: Conclusion
+
+## Row {height=240}
+
+::: {.card title="Takeaway 1"}
+The first major takeaway was the overall primate imports for the year 2022 versus the amount of primates that were used in research that year. According to our visualization on page 3, there were more than three times as many nonhuman primates used for research than there were nonhuman primates imported into the United States. This is the opposite of what we found for the African green monkeys. The question we aimed to answer was: how does the number of nonhuman primates imported compare to the number of nonhuman primates used in research in 2022? We answered this question by providing a visual that clearly compares the number of nonhuman primates that were imported into the United States versus the ones that were used in research. One limitation is that since primates are sometimes illegally imported, importation could be underestimated. A future direction we could go in with this data is looking at not just importation vs research but also other uses of imported primates such as in zoos. This would allow us to get a fuller picture of how imported primates are treated in the United States.
+:::
+
+## Row {height=215}
+
+::: {.card title="Takeaway 2"}
+The second major takeaway we learned from the project was about the proportion of importation vs. use for African green monkeys. When making the visualization, we discovered that there were far more African green monkeys imported into the United States than were used in research. The graph correlating to this idea can be found on page 4 of the dashboard. The large discrepancy between imports and use lead us to wonder what else African green monkeys might be getting utilized for, and if the figure on the amount of African green monkeys used in research in our dataset might be an underestimate. A future direction we could focus more on would be to dive deeper into why there were only two African green monkeys used in research according to our dataset in the year 2022, considering that they are decently popular primates to use in research. 
+:::
+
+## Row {height=185}
+
+::: {.card title="Takeaway 3"}
+The third major takeaway was regarding which countries imported primates originated from, which we found with our third visualization on page 5. Our goal with this visualization was to make it clear for viewers of our project where imported primates originate from. The map is interactive so you can see specifically how many primates are from each country. This helped us find that Cambodia had the most primate exports with 19.618K. Similar to previously mentioned, these figures could be underestimated since they do not include illegal imports. A future direction we could go in is investigating if there is a relationship between country of origin and how primates imported from there are utilized once in the United States.
+:::
+
+
+
